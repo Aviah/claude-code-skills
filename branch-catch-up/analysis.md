@@ -78,8 +78,9 @@ The fix map turns the analysis into actions. One entry per thing the branch must
 - **In conflict** means the fix sits in lines both sides changed, so it is made while resolving that conflict.
 - **After the integration** means git will merge the text without complaint and the fix is made as alignment.
 - **Needs a decision** marks the few items where main's change forces a design choice on the branch: a new data
-  flow, a feature of main that the branch's mechanism must now also support. Design these against main's actual
-  code, and take them to the user with options. Mechanical items need no design.
+  flow, a feature of main that the branch's mechanism must now also support, or two sides whose intents
+  contradict, with or without a conflict in the text. Design these against main's actual code, and take them to
+  the user with options. Mechanical items need no design.
 
 Also list the branch's own additions to shared files that must survive: guards, adapter calls, extra parameters,
 registrations. They are easy to lose when main's version of a file is taken as the base.

@@ -17,7 +17,9 @@ Work through the fix-map entries marked "after the integration".
   related entries, with the entry's id in the message. Do not fold alignment into the replayed commits or the merge
   commit.
 - **Stage by path only,** and check with `git diff --cached --name-only` before each commit that nothing under
-  `.catch-up/` is staged.
+  `.catch-up/` is staged. Give the message with `-m`, so no editor opens.
+- **Stop at contradicting intent.** If the text merged cleanly but the two sides' behaviors clash, it is a decision
+  for the user: add a "needs a decision" entry to the fix map and ask, with options.
 - **Mark each entry done** in `fix_map.md` as you go.
 - **Regenerate** generated and lock files with the project's tools.
 - **Update tests** together with the code they test. A test that fails because it still expects the old main is
@@ -43,12 +45,13 @@ Review every alignment change, and the conflict resolutions, against three thing
 Rely on the code. Read the diffs:
 
 - `git diff <pinned>...HEAD`: the branch's whole change on the new base.
-- After a rebase, `git range-diff <merge-base>..<branch> <pinned>..<integrated tip>`: how each commit changed.
+- After a rebase, `git range-diff <merge-base>..<reference> <pinned>..<integrated tip>`: how each commit changed.
+  The reference is the tidied tip if the user tidied, otherwise the original branch.
 - After a merge, `git show --remerge-diff <merge commit>`: how the conflicts were resolved (git 2.36 or later).
 
 A reviewer with a fresh context finds more, because it is not anchored on the reasoning that produced the fixes.
-If subagents are available, give one the pinned commit, the original branch, the integrated tip, the fix map and
-these three checks, and ask for findings only.
+If subagents are available, give one the pinned commit, the reference, the integrated tip, the fix map and these
+three checks, and ask for findings only.
 
 Write findings to `review.md`, most serious first, each with the file and line, what is wrong, the evidence, and a
 suggested fix. Fix them, then verify.

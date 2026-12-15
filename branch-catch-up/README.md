@@ -16,15 +16,18 @@ Copy the `branch-catch-up/` folder into a skills folder:
 On the branch to be caught up, with a clean working tree:
 
 ```
-/branch-catch-up            # with the repo's main branch
-/branch-catch-up develop    # with another branch or a commit
+/branch-catch-up                # asks which branch to catch up with
+/branch-catch-up origin/main    # with a remote branch, fetched first
+/branch-catch-up develop        # with a local branch or a commit
 ```
 
 It first asks whether to merge, rebase, or let it decide. It asks before every step that changes git state, and
-stops for your approval of the plan before the rebase or merge. All work happens on a separate working branch,
-`<branch>-catch-up`; your original branch is never touched. It never pushes: adopting the result is your step.
+stops for your approval of the plan before the rebase or merge. After that it resolves simple conflicts itself and
+asks you about the complex ones. All work happens on a separate working branch, `<branch>-catch-up`; your original
+branch is never touched. It never pushes: adopting the result is your step.
 
-Working notes go to a `.catch-up/` folder in the repo, ignored by git, so an interrupted run can be continued.
+Working notes go to a `.catch-up/` folder in the repo, so an interrupted run can be continued. On the first run it
+asks you to add `.catch-up/` to your global git ignore file (usually `~/.config/git/ignore`), once for all repos.
 
 ## Files
 
