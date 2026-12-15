@@ -4,6 +4,9 @@ A Claude Code skill for bringing a long-lived branch up to date with a main bran
 treats the catch-up as engineering: analyse what main changed, map what the branch must fix, agree a plan, then
 rebase or merge, align the code, review and verify.
 
+> **Caution:** the skill is under testing and active development. Use it where you can always get back to where
+> you started: your work is committed and pushed, or you run it in a separate clone.
+
 ## Install
 
 Copy the `branch-catch-up/` folder into a skills folder:
