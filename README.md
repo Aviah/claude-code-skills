@@ -8,5 +8,6 @@ README that explains what it does and how to install it.
 | Skill | What it does |
 |---|---|
 | [branch-catch-up](branch-catch-up/README.md) | Bring a long-lived branch up to date with a main branch that moved far ahead |
+| [fake-tests](fake-tests/README.md) | Check during coding that the tests are real, not tests that check nothing |
 | [handoff](handoff/README.md) | End a session with a handoff document and a kickoff prompt for a fresh session |
 | [pickup](pickup/README.md) | Start a fresh session from a handoff: confirm, check the repo, then wait |

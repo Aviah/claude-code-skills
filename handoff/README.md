@@ -33,11 +33,24 @@ Copy the `handoff/` folder into a skills folder:
 /handoff
 ```
 
-It runs only when you type it. It asks up to 5 clarifying questions, then writes:
+It runs only when you type it. It asks up to 5 clarifying questions (if older notes or an earlier handoff are in
+the folder, one of them is whether those still bind), then writes:
 
 - `.work/HANDOFF.md` with Background, Goals, Decisions made, Open questions with their options, Rules and specs to
   follow, how free the next session is to change the file structure, and an entry point for the next session.
 - A short kickoff prompt that points at `HANDOFF.md`. Paste it into a new session, or run `/pickup` there.
 
-The files go to `.work/` in the current folder. If `.work/` is not ignored by git, it warns you. If `.work/` doesn't
+`HANDOFF.md` stands on its own: what still holds from older notes is copied into it, and it says which older files
+not to read. The entry point gives the next session everything `/pickup` needs, so it doesn't have to ask:
+
+- the files to read, in order;
+- the exact read-only commands that check the repo, with the expected result of each;
+- what the session can't check, and the command for you to run instead;
+- how commits are handled, and whether any permission you gave carries over;
+- what to ask you first.
+
+Before it finishes, it walks through `/pickup`'s steps against the handoff and fills any gaps, then tells you which
+choices it made on its own, so you can check them.
+
+By default the files go to `.work/` in the current folder. To use another folder, name it when you run `/handoff`. If `.work/` is not ignored by git, it warns you. If `.work/` doesn't
 exist, it suggests creating it, and asks before adding `/.work/` to `.gitignore`. It doesn't edit any other files.
