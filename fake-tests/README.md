@@ -1,6 +1,6 @@
 # fake-tests
 
-A Claude Code skill that checks, while you code, that the tests are real. It finds "test theater": tests that look
+A Claude Code skill that does a quick sanity check, while you code, that the tests are real. It finds "test theater": tests that look
 and run like tests but would still pass if the code they claim to cover were wrong or gone.
 
 ## Why
